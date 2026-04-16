@@ -1,0 +1,557 @@
+/* ==========================================================================
+   Content Pages -- Shared styles for all article-style content pages.
+   Components: page-hero, article-content, content-section, content-block,
+               value-card, timeline-list.
+   BEM naming. All values reference design tokens from variables.css.
+   ========================================================================== */
+
+/* === Page Hero === */
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 30vh;
+  overflow: hidden;
+}
+
+.page-hero__background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: var(--z-base);
+  background-attachment: fixed;
+}
+
+@media (max-width: 47.999rem) {
+  .page-hero__background {
+    background-attachment: scroll;
+  }
+}
+
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.7);
+  z-index: calc(var(--z-base) + 1);
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: calc(var(--z-base) + 2);
+  padding-block: var(--space-xl);
+}
+
+.page-hero__category {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.page-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-sm);
+}
+
+.page-hero__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  color: var(--color-text-secondary);
+  max-width: 40rem;
+  line-height: 1.6;
+}
+
+/* === Page Hero Modifiers (cluster backgrounds) === */
+.page-hero--joj .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-joj.jpg');
+}
+
+.page-hero--senegal .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-senegal.jpg');
+}
+
+.page-hero--competition .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-competition.jpg');
+}
+
+.page-hero--actualites .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-actualites.jpg');
+}
+
+.page-hero--galerie .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-galerie.jpg');
+}
+
+.page-hero--contact .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-contact.jpg');
+}
+
+.page-hero--partenaires .page-hero__background {
+  background-image: url('../../assets/images/pages/hero-partenaires.jpg');
+}
+
+/* === Article Content === */
+.article-content {
+  /* Wrapper for all content sections below the page hero */
+}
+
+/* === Content Sections === */
+.content-section {
+  padding-block: var(--space-xl);
+}
+
+.content-section--alt {
+  background-color: var(--color-bg-secondary);
+}
+
+.content-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, var(--font-size-xl));
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-lg);
+}
+
+.content-section__body {
+  max-width: 50rem;
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.content-section__body p + p {
+  margin-top: var(--space-md);
+}
+
+/* === Section Dividers === */
+.content-section:not(:last-of-type)::after {
+  content: '';
+  display: block;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--color-bg-secondary), var(--color-bg-tertiary));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+  margin-top: var(--space-xl);
+}
+
+.content-section--alt:not(:last-of-type)::after {
+  background: linear-gradient(to bottom, var(--color-bg-tertiary), var(--color-bg-secondary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-section::after {
+    clip-path: none;
+    height: 2px;
+    background: var(--color-bg-tertiary);
+  }
+}
+
+/* === Content Blocks (text + image side-by-side on tablet+) === */
+.content-block {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.content-block__text {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.content-block__text p + p {
+  margin-top: var(--space-md);
+}
+
+.content-block__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* === Stats Grid (key figures) === */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+.stat-item {
+  text-align: center;
+  padding: var(--space-lg);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+}
+
+.stat-item__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  color: var(--color-yellow);
+  margin-bottom: var(--space-xs);
+}
+
+.stat-item__label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* === CTA Section === */
+.cta-section {
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+
+.cta-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, var(--font-size-xl));
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-lg);
+}
+
+.cta-section__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+/* === Value Cards === */
+.value-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+  padding: var(--space-lg);
+  text-align: center;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.value-card__icon {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-md);
+}
+
+.value-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.value-card__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.value-card__example {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  border-top: 1px solid var(--color-bg-tertiary);
+  padding-top: var(--space-md);
+}
+
+/* Value card color accents matching Senegalese flag
+   Uses raw flag colors to avoid theme overrides on green/red pages */
+.value-card--excellence {
+  border-top: 4px solid #00853F;
+}
+
+.value-card--excellence .value-card__icon {
+  color: #00853F;
+}
+
+.value-card--respect {
+  border-top: 4px solid #FDEF42;
+}
+
+.value-card--respect .value-card__icon {
+  color: #FDEF42;
+}
+
+.value-card--amitie {
+  border-top: 4px solid #E31B23;
+}
+
+.value-card--amitie .value-card__icon {
+  color: #E31B23;
+}
+
+@keyframes pulse-green {
+  0%   { box-shadow: 0 0 0 rgba(0, 133, 63, 0);   }
+  10%  { box-shadow: 0 0 16px rgba(0, 133, 63, 0.6); }
+  20%  { box-shadow: 0 0 4px rgba(0, 133, 63, 0.2);  }
+  30%  { box-shadow: 0 0 12px rgba(0, 133, 63, 0.4); }
+  40%  { box-shadow: 0 0 0 rgba(0, 133, 63, 0);   }
+  100% { box-shadow: 0 0 0 rgba(0, 133, 63, 0);   }
+}
+
+@keyframes pulse-red {
+  0%   { box-shadow: 0 0 0 rgba(227, 27, 35, 0);   }
+  10%  { box-shadow: 0 0 16px rgba(227, 27, 35, 0.6); }
+  20%  { box-shadow: 0 0 4px rgba(227, 27, 35, 0.2);  }
+  30%  { box-shadow: 0 0 12px rgba(227, 27, 35, 0.4); }
+  40%  { box-shadow: 0 0 0 rgba(227, 27, 35, 0);   }
+  100% { box-shadow: 0 0 0 rgba(227, 27, 35, 0);   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .value-card--excellence:hover {
+    transform: translateY(-4px);
+    border-color: #00853F;
+    animation: pulse-green 1.6s ease-in-out infinite;
+  }
+
+  .value-card--respect:hover {
+    transform: translateY(-4px);
+    border-color: #FDEF42;
+    animation: pulse-border 1.6s ease-in-out infinite;
+  }
+
+  .value-card--amitie:hover {
+    transform: translateY(-4px);
+    border-color: #E31B23;
+    animation: pulse-red 1.6s ease-in-out infinite;
+  }
+}
+
+/* === Timeline (for historique.html) === */
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-left: 2px solid var(--color-bg-tertiary);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item__year {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-yellow);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.timeline-item__city {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.timeline-item__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  max-width: 40rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 0.5rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-yellow);
+  border: 2px solid var(--color-bg-primary);
+}
+
+/* === Responsive: Tablet+ (48rem / 768px) === */
+@media (min-width: 48rem) {
+  .page-hero {
+    min-height: 40vh;
+  }
+
+  .content-block--image-right {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content-block--image-left {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content-block--image-left .content-block__image {
+    order: -1;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* === Venue Cards === */
+.venue-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+  overflow: hidden;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.venue-card__image-wrapper {
+  overflow: hidden;
+}
+
+.venue-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.venue-card__body {
+  padding: var(--space-md);
+}
+
+.venue-card__name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.venue-card__location,
+.venue-card__sports {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.venue-card__location i,
+.venue-card__sports i {
+  color: var(--color-yellow);
+  width: 1rem;
+  text-align: center;
+}
+
+.venue-card__capacity {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.venue-card__capacity-number {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-yellow);
+}
+
+.venue-card__capacity-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+}
+
+.venue-card__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .venue-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-yellow);
+    animation: pulse-border 1.6s ease-in-out infinite;
+  }
+
+  .venue-card:hover .venue-card__img {
+    transform: scale(1.05);
+  }
+}
+
+
+/* === Video Section === */
+.video-section {
+  padding-block: var(--space-md);
+  background-color: var(--color-bg-secondary);
+}
+
+.video-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, var(--font-size-2xl));
+  color: var(--color-text-primary);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-lg);
+}
+
+.video-section__wrapper {
+  max-width: 320px;
+  margin: 0 auto;
+  background-color: var(--color-bg-primary);
+  overflow: visible;
+  border-radius: 4px;
+  transition: max-width 1s ease 0.3s;
+}
+
+.video-section__wrapper--landscape {
+  max-width: 600px;
+}
+
+.video-section__player {
+  display: block;
+  margin: 0 auto;
+  max-width: 320px;
+  background-color: var(--color-bg-primary);
+  transition: transform 0.8s ease, max-width 1s ease 0.3s, width 1s ease 0.3s;
+}
+
+.video-section__player--landscape {
+  transform: rotate(-90deg);
+  transform-origin: center center;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* === Accessibility: Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  .value-card,
+  .venue-card {
+    transition: none;
+  }
+
+  .value-card:hover,
+  .venue-card:hover,
+  .venue-card:hover .venue-card__img {
+    transform: none;
+  }
+}

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Programme Schedule Styles -- Specific to the programme/calendar page.
+   Components: programme-schedule, programme__dates, schedule-table.
+   BEM naming. All values reference design tokens from variables.css.
+   ========================================================================== */
+
+/* === Programme Schedule Container === */
+.programme-schedule {
+  padding-block: var(--space-lg);
+}
+
+/* === Date Navigation === */
+.programme__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.programme__date-btn {
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.programme__date-btn--active,
+.programme__date-btn:focus-visible {
+  color: var(--color-bg-primary);
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .programme__date-btn:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-yellow);
+  }
+}
+
+/* === Table Wrapper for mobile horizontal scroll === */
+.schedule-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* === Schedule Table === */
+.schedule-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+
+.schedule-table thead {
+  background-color: var(--color-bg-tertiary);
+}
+
+.schedule-table th {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.schedule-table td {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-bg-tertiary);
+  vertical-align: middle;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* === Table Cell Modifiers === */
+.schedule-table__time {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.schedule-table__sport {
+  white-space: nowrap;
+}
+
+.schedule-table__sport i {
+  color: var(--color-yellow);
+  margin-right: var(--space-xs);
+}
+
+.schedule-table__venue {
+  color: var(--color-text-secondary);
+}
+
+/* === Hover Effects === */
+@media (hover: hover) and (pointer: fine) {
+  .schedule-table tbody tr:hover td {
+    background-color: var(--color-bg-secondary);
+  }
+}
+
+/* === Accessibility: Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  .programme__date-btn {
+    transition: none;
+  }
+}

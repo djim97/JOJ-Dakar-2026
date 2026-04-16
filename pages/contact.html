@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez l'equipe des Jeux Olympiques de la Jeunesse Dakar 2026">
+  <title>Contact | JOJ Dakar 2026</title>
+
+  <!-- Fonts preload -->
+  <link rel="preload" href="../assets/fonts/bebas-neue-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS (order matters: low specificity first) -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/pages/content.css">
+  <link rel="stylesheet" href="../css/pages/contact.css">
+
+  <!-- Font Awesome 6 (local for file:// compatibility) -->
+  <link rel="stylesheet" href="../assets/vendor/font-awesome/css/all.min.css">
+
+  <link rel="icon" href="../assets/images/favicon.ico">
+</head>
+<body data-page="contact">
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="sr-only sr-only--focusable">Aller au contenu principal</a>
+
+  <!-- Header injected by JS -->
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--contact" aria-label="En-tete de page">
+      <div class="page-hero__background" aria-hidden="true"></div>
+      <div class="page-hero__overlay" aria-hidden="true"></div>
+      <div class="page-hero__content container">
+        <span class="page-hero__category">Contact</span>
+        <h1 class="page-hero__title">Contactez-nous</h1>
+        <p class="page-hero__subtitle">Une question ? N'hesitez pas a nous ecrire</p>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="content-section" aria-label="Formulaire de contact" data-scroll-animation="fade">
+      <div class="container">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contact-name" class="form-group__label">Nom *</label>
+            <input type="text" id="contact-name" name="name"
+                   class="form-group__input" required minlength="2"
+                   placeholder="Votre nom"
+                   aria-describedby="error-name">
+            <span id="error-name" class="form-group__error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email" class="form-group__label">Email *</label>
+            <input type="email" id="contact-email" name="email"
+                   class="form-group__input" required
+                   placeholder="votre@email.com"
+                   aria-describedby="error-email">
+            <span id="error-email" class="form-group__error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject" class="form-group__label">Sujet *</label>
+            <input type="text" id="contact-subject" name="subject"
+                   class="form-group__input" required minlength="3"
+                   placeholder="Sujet de votre message"
+                   aria-describedby="error-subject">
+            <span id="error-subject" class="form-group__error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message" class="form-group__label">Message *</label>
+            <textarea id="contact-message" name="message"
+                      class="form-group__textarea" required minlength="10"
+                      placeholder="Votre message..."
+                      aria-describedby="error-message"></textarea>
+            <span id="error-message" class="form-group__error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="contact-form__submit">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            Envoyer
+          </button>
+        </form>
+
+        <!-- Success Panel -->
+        <div class="contact-success" id="contact-success" hidden aria-live="polite">
+          <div class="contact-success__icon">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          </div>
+          <h2 class="contact-success__title">Message envoye !</h2>
+          <p class="contact-success__text">
+            Merci <span class="contact-success__name" id="success-name"></span>,
+            votre message a bien ete envoye. Nous vous repondrons dans les plus brefs delais.
+          </p>
+          <button class="contact-success__reset" id="contact-reset">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            Envoyer un autre message
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by JS -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS (order matters: components first, orchestrator last) -->
+  <script src="../js/components/contact-form.js" defer></script>
+  <script src="../js/components/header.js" defer></script>
+  <script src="../js/components/footer.js" defer></script>
+  <script src="../js/components/mobile-nav.js" defer></script>
+  <script src="../js/components/scroll-animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

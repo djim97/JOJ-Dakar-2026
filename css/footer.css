@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Footer -- Grid Layout, Social Links, Copyright
+   BEM naming. Mobile-first responsive approach.
+   ========================================================================== */
+
+/* --- Footer Base --- */
+.footer {
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-bg-tertiary);
+  padding-block: var(--space-xl);
+}
+
+.footer__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--container-padding);
+}
+
+/* --- Footer Grid --- */
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* --- Footer Section Titles --- */
+.footer__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  letter-spacing: 0.05em;
+}
+
+/* --- Footer Text --- */
+.footer__text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+/* --- Footer Links --- */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer__link {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+  color: var(--color-text-accent);
+}
+
+/* --- Social Links --- */
+.footer__section:last-child {
+  text-align: center;
+}
+
+.footer__social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  transition: all var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  background-color: var(--color-yellow);
+  color: var(--color-bg-primary);
+}
+
+/* --- Footer Bottom (Copyright) --- */
+.footer__bottom {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-bg-tertiary);
+  text-align: center;
+}
+
+.footer__copyright {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Tablet: 3-column footer grid --- */
+@media (min-width: 48rem) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .footer__section:nth-child(2) {
+    text-align: center;
+  }
+
+  .footer__section:nth-child(2) .footer__links {
+    align-items: center;
+  }
+}

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Design Tokens -- CSS Custom Properties
+   Single source of truth for colors, fonts, spacing, transitions, z-index.
+   ========================================================================== */
+
+:root {
+  /* === Colors: Senegalese Flag === */
+  --color-green: #00853F;
+  --color-yellow: #FDEF42;
+  --color-red: #E31B23;
+
+  /* === Colors: Interactive State Darkening === */
+  --color-green-dark: #2ab881;
+  --color-yellow-dark: #d9c600;
+  --color-red-dark: #d91f23;
+
+  /* === Colors: Sponsor Tiers === */
+  --color-tier-gold: #d4af37;
+  --color-tier-silver: #c0c0c0;
+  --color-tier-bronze: #cd7f32;
+
+  /* === Colors: UI === */
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #0a0a0a;
+  --color-bg-tertiary: #141414;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b0b0b0;
+  --color-text-accent: var(--color-yellow);
+
+  /* === Typography === */
+  --font-heading: 'Bebas Neue', Impact, sans-serif;
+  --font-body: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+  --font-size-2xl: 3rem;
+  --font-size-hero: clamp(3rem, 8vw, 7rem);
+
+  /* === Spacing === */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 8rem;
+
+  /* === Layout === */
+  --container-max: 1200px;
+  --container-padding: var(--space-md);
+  --header-height: 80px;
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms ease;
+
+  /* === Z-Index Scale === */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-overlay: 400;
+  --z-lightbox: 500;
+  --z-modal: 600;
+}

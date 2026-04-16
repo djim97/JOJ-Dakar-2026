@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Contact Page -- Styles for contact form and validation states
+   Components: form-group, contact-form, contact-success
+   BEM naming. All values reference design tokens from variables.css.
+   ========================================================================== */
+
+/* === Contact Form === */
+.contact-form {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-group__label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group__input,
+.form-group__textarea {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-bg-tertiary);
+  padding: var(--space-sm) var(--space-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-height: 44px;
+}
+
+.form-group__textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.form-group__input:focus,
+.form-group__textarea:focus {
+  outline: none;
+  border-color: var(--color-yellow);
+  box-shadow: 0 0 0 2px rgba(253, 239, 66, 0.3);
+}
+
+/* === Error States === */
+.form-group__input--error,
+.form-group__textarea--error {
+  border-color: var(--color-red);
+}
+
+.form-group__input--error:focus,
+.form-group__textarea--error:focus {
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 2px rgba(227, 27, 35, 0.3);
+}
+
+.form-group__error {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-red);
+  margin-top: var(--space-xs);
+  min-height: 1.25rem;
+}
+
+/* === Submit === */
+.contact-form__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  color: var(--color-bg-primary);
+  background-color: var(--color-yellow);
+  border: 2px solid var(--color-yellow);
+  padding: var(--space-sm) var(--space-xl);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-height: 44px;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-form__submit:hover {
+    background-color: var(--color-yellow-dark);
+    color: var(--color-bg-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(217, 198, 0, 0.25);
+  }
+}
+
+/* === Success Panel === */
+.contact-success {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.contact-success[hidden] {
+  display: none;
+}
+
+.contact-success__icon {
+  font-size: 4rem;
+  color: var(--color-green);
+  margin-bottom: var(--space-lg);
+}
+
+.contact-success__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.contact-success__text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+
+.contact-success__name {
+  font-weight: 600;
+  color: var(--color-yellow);
+}
+
+.contact-success__reset {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  background: none;
+  border: 1px solid var(--color-yellow);
+  padding: var(--space-sm) var(--space-lg);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-base), box-shadow var(--transition-base);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-success__reset:hover {
+    background-color: var(--color-yellow);
+    color: var(--color-bg-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(253, 239, 66, 0.2);
+  }
+}
+
+/* === Responsive: Contact Form Breakpoints === */
+@media (min-width: 48rem) {
+  .contact-form__submit {
+    width: auto;
+  }
+}
+
+/* === Reduced Motion + Responsive === */
+@media (prefers-reduced-motion: reduce) {
+  .form-group__input,
+  .form-group__textarea,
+  .contact-form__submit,
+  .contact-success__reset {
+    transition: none;
+  }
+
+  .contact-form__submit:hover,
+  .contact-success__reset:hover {
+    transform: none;
+  }
+}

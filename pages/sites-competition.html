@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Decouvrez les sites et installations sportives des JOJ Dakar 2026 : Dakar Arena, Stade Abdoulaye Wade, Centre Aquatique et plus.">
+  <title>Sites de Competition | JOJ Dakar 2026</title>
+
+  <!-- Fonts preload -->
+  <link rel="preload" href="../assets/fonts/bebas-neue-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS (order matters: low specificity first) -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/pages/content.css">
+
+  <!-- Font Awesome 6 (local for file:// compatibility) -->
+  <link rel="stylesheet" href="../assets/vendor/font-awesome/css/all.min.css">
+
+  <link rel="icon" href="../assets/images/favicon.ico">
+</head>
+<body data-page="sites-competition">
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="sr-only sr-only--focusable">Aller au contenu principal</a>
+
+  <!-- Header injected by JS -->
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--competition" aria-label="En-tete de page">
+      <div class="page-hero__background" aria-hidden="true"></div>
+      <div class="page-hero__overlay" aria-hidden="true"></div>
+      <div class="page-hero__content container">
+        <span class="page-hero__category">Competition</span>
+        <h1 class="page-hero__title">Sites de Competition</h1>
+        <p class="page-hero__subtitle">Les installations sportives qui accueilleront les JOJ Dakar 2026</p>
+      </div>
+    </section>
+
+    <article class="article-content">
+
+      <!-- Introduction -->
+      <section class="content-section" aria-label="Introduction aux sites de competition" data-scroll-animation="fade">
+        <div class="container">
+          <h2 class="content-section__title">Des Installations de Classe Mondiale</h2>
+          <div class="content-section__body">
+            <p>
+              Les JOJ Dakar 2026 se derouleront dans six sites de competition repartis entre
+              Dakar, Diamniadio et leurs environs. Des stades ultramodernes aux cadres naturels
+              exceptionnels, chaque lieu a ete selectionne pour offrir les meilleures conditions
+              aux athletes et un spectacle inoubliable aux spectateurs.
+            </p>
+            <p>
+              Le Senegal a investi massivement dans ses infrastructures sportives pour accueillir
+              cet evenement historique. Du Dakar Arena, joyau architectural de Diamniadio, au site
+              naturel du Lac Rose, les JOJ 2026 allient modernite et patrimoine senegalais.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Venue Cards Grid -->
+      <section class="content-section content-section--alt" aria-label="Sites de competition" data-scroll-animation="fade">
+        <div class="container">
+          <h2 class="content-section__title">Nos Sites</h2>
+          <div class="venues__grid grid grid--3">
+            <!-- Venue cards rendered by JS from venues.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section" aria-label="Decouvrir plus" data-scroll-animation="slide-up">
+        <div class="container">
+          <h2 class="cta-section__title">Explorez le programme</h2>
+          <div class="cta-section__buttons">
+            <a href="programme.html" class="btn btn--primary">
+              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+              Programme des competitions
+            </a>
+            <a href="presentation.html" class="btn btn--outline">
+              <i class="fa-solid fa-info-circle" aria-hidden="true"></i>
+              Presentation des JOJ
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- Footer injected by JS -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS (order matters: data first, then renderers, then orchestrator) -->
+  <script src="../js/components/header.js" defer></script>
+  <script src="../js/components/footer.js" defer></script>
+  <script src="../js/components/mobile-nav.js" defer></script>
+  <script src="../js/data/venues.js" defer></script>
+  <script src="../js/components/venues-render.js" defer></script>
+  <script src="../js/components/scroll-animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

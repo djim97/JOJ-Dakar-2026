@@ -1,0 +1,194 @@
+/* ==========================================================================
+   News/Actualites Pages -- Styles for article list and detail pages
+   Components: article-card, article-detail, article-not-found
+   BEM naming. All values reference design tokens from variables.css.
+   ========================================================================== */
+
+/* === Article Card === */
+.article-card {
+  display: block;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.article-card__image-wrapper {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.article-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.article-card__body {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.article-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.article-card__date {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.article-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-sm);
+  line-height: 1.2;
+}
+
+.article-card__excerpt {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.article-card__cta {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .article-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-yellow);
+    animation: pulse-border 1.6s ease-in-out infinite;
+  }
+
+  .article-card:hover .article-card__img {
+    transform: scale(1.05);
+  }
+}
+
+/* === Article Detail === */
+.article-detail {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+  padding-inline: var(--space-md);
+}
+
+.article-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.article-detail__date {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.article-detail__body {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-size: var(--font-size-base);
+}
+
+.article-detail__body h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.5vw, var(--font-size-lg));
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+}
+
+.article-detail__body p {
+  margin-bottom: var(--space-md);
+}
+
+.article-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-xl);
+  transition: color var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .article-detail__back:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+/* === Article Not Found === */
+.article-not-found {
+  text-align: center;
+  padding-block: var(--space-2xl);
+}
+
+.article-not-found__icon {
+  font-size: 4rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+.article-not-found__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.article-not-found__text {
+  font-family: var(--font-body);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+/* === Responsive: Article Grid Breakpoints === */
+@media (min-width: 48rem) {
+  .article-detail {
+    padding-inline: var(--space-lg);
+  }
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  .article-card,
+  .article-card__img,
+  .article-detail__back {
+    transition: none;
+  }
+
+  .article-card:hover,
+  .article-card:hover .article-card__img {
+    transform: none;
+  }
+}

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Page Color Themes -- Senegalese flag thirds
+   Green (pages 1-5), Yellow (pages 6-10), Red (pages 11-14)
+   Overrides --color-yellow at body level to shift the accent color.
+   ========================================================================== */
+
+/* === GREEN THIRD: Accueil, Presentation, Historique, Valeurs, Culture === */
+body[data-page="index"],
+body[data-page="presentation"],
+body[data-page="historique"],
+body[data-page="valeurs"],
+body[data-page="culture"] {
+  --color-yellow: #00853F;
+  --color-yellow-dark: #006b32;
+  --color-text-accent: #00853F;
+}
+
+/* === YELLOW THIRD: Tourisme, Infrastructures, Competition, Programme, Actualites === */
+/* Default -- no override needed, yellow is already the base accent */
+
+/* === RED THIRD: Galerie, Partenaires, Contact, Article === */
+body[data-page="galerie"],
+body[data-page="partenaires"],
+body[data-page="contact"] {
+  --color-yellow: #E31B23;
+  --color-yellow-dark: #c4171e;
+  --color-text-accent: #E31B23;
+}

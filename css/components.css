@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Components -- Buttons, Cards, Badges
+   BEM naming convention. All values reference design tokens.
+   ========================================================================== */
+
+/* === Pulse border animation (heartbeat glow on hover) === */
+@keyframes pulse-border {
+  0%   { box-shadow: 0 0 0 rgba(253, 239, 66, 0);   }
+  10%  { box-shadow: 0 0 16px rgba(253, 239, 66, 0.6); }
+  20%  { box-shadow: 0 0 4px rgba(253, 239, 66, 0.2);  }
+  30%  { box-shadow: 0 0 12px rgba(253, 239, 66, 0.4); }
+  40%  { box-shadow: 0 0 0 rgba(253, 239, 66, 0);   }
+  100% { box-shadow: 0 0 0 rgba(253, 239, 66, 0);   }
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base), color var(--transition-base);
+  text-decoration: none;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-height: 44px;
+}
+
+.btn--primary {
+  background-color: var(--color-yellow);
+  color: var(--color-bg-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background-color: var(--color-yellow-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(217, 198, 0, 0.25);
+  }
+}
+
+.btn--outline {
+  border: 2px solid var(--color-yellow);
+  color: var(--color-yellow);
+  background-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--outline:hover {
+    background-color: var(--color-yellow);
+    color: var(--color-bg-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(253, 239, 66, 0.25);
+  }
+}
+
+.btn--green {
+  background-color: var(--color-green);
+  color: var(--color-text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--green:hover {
+    background-color: var(--color-green-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(42, 184, 129, 0.25);
+  }
+}
+
+.btn--red {
+  background-color: var(--color-red);
+  color: var(--color-text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--red:hover {
+    background-color: var(--color-red-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(217, 31, 35, 0.25);
+  }
+}
+
+/* --- Cards --- */
+.card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-yellow);
+    animation: pulse-border 1.6s ease-in-out infinite;
+  }
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: var(--space-md);
+}
+
+.card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card__text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-xs);
+  line-height: 1.6;
+}
+
+/* --- Badges --- */
+.badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.badge--green {
+  background-color: var(--color-green);
+  color: var(--color-text-primary);
+}
+
+.badge--yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-bg-primary);
+}
+
+.badge--red {
+  background-color: var(--color-red);
+  color: var(--color-text-primary);
+}
+
+/* === Accessibility: Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card,
+  .badge {
+    transition: none;
+  }
+
+  .btn--primary:hover,
+  .btn--outline:hover,
+  .btn--green:hover,
+  .btn--red:hover,
+  .card:hover {
+    transform: none;
+  }
+}

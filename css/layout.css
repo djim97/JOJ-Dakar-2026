@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Layout -- Container, Section, Grid Utilities
+   Mobile-first responsive approach with min-width breakpoints.
+   ========================================================================== */
+
+/* --- Container --- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--container-padding);
+}
+
+/* --- Sections --- */
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section--dark {
+  background-color: var(--color-bg-secondary);
+}
+
+.section--accent {
+  background-color: var(--color-bg-tertiary);
+}
+
+/* --- Grid System --- */
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+
+.grid--2 {
+  grid-template-columns: 1fr;
+}
+
+.grid--3 {
+  grid-template-columns: 1fr;
+}
+
+.grid--4 {
+  grid-template-columns: 1fr;
+}
+
+/* --- Tablet Breakpoint: 768px --- */
+@media (min-width: 48rem) {
+  :root {
+    --container-padding: var(--space-lg);
+  }
+
+  .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Desktop Breakpoint: 1024px --- */
+@media (min-width: 64rem) {
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

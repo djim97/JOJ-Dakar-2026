@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Partners Page -- Styles for sponsor logos organized by tier
+   Components: partners, sponsor-card
+   BEM naming. All values reference design tokens from variables.css.
+   ========================================================================== */
+
+/* === Partners Container === */
+.partners__section {
+  padding-block: var(--space-2xl);
+}
+
+.partners__section:not(:last-child) {
+  border-bottom: 1px solid var(--color-bg-tertiary);
+}
+
+.partners__tier-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.partners__tier-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+/* === Sponsor Grid === */
+.partners__grid-gold,
+.partners__grid-silver,
+.partners__grid-bronze {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+@media (max-width: 47.999rem) {
+  .partners__grid-gold,
+  .partners__grid-silver,
+  .partners__grid-bronze {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+/* === Sponsor Card === */
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-bg-tertiary);
+  text-decoration: none;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  aspect-ratio: 16 / 9;
+}
+
+.sponsor-card__logo {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+  margin-bottom: var(--space-md);
+}
+
+.sponsor-card__name {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sponsor-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-yellow);
+    animation: pulse-border 1.6s ease-in-out infinite;
+  }
+
+  .sponsor-card:hover .sponsor-card__name {
+    color: var(--color-text-primary);
+  }
+}
+
+/* === Tier-Specific Styling === */
+.partners__grid-gold .sponsor-card {
+  border-color: var(--color-tier-gold);
+}
+
+.partners__grid-gold .sponsor-card__name {
+  color: var(--color-tier-gold);
+  font-weight: 700;
+}
+
+.partners__grid-silver .sponsor-card {
+  border-color: var(--color-tier-silver);
+}
+
+.partners__grid-silver .sponsor-card__name {
+  color: var(--color-tier-silver);
+  font-weight: 650;
+}
+
+.partners__grid-bronze .sponsor-card {
+  border-color: var(--color-tier-bronze);
+}
+
+.partners__grid-bronze .sponsor-card__name {
+  color: var(--color-tier-bronze);
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-card {
+    transition: none;
+  }
+
+  .sponsor-card:hover {
+    transform: none;
+  }
+}

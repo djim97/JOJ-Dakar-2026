@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerie photos des Jeux Olympiques de la Jeunesse Dakar 2026 : sport, culture s&#233;n&#233;galaise, lieux et &#233;ditions pr&#233;c&#233;dentes">
+  <title>Galerie M&#233;dia | JOJ Dakar 2026</title>
+
+  <!-- Fonts preload -->
+  <link rel="preload" href="../assets/fonts/bebas-neue-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS (order matters: low specificity first) -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/pages/content.css">
+  <link rel="stylesheet" href="../css/pages/galerie.css">
+
+  <!-- Font Awesome 6 (local for file:// compatibility) -->
+  <link rel="stylesheet" href="../assets/vendor/font-awesome/css/all.min.css">
+
+  <link rel="icon" href="../assets/images/favicon.ico">
+</head>
+<body data-page="galerie">
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="sr-only sr-only--focusable">Aller au contenu principal</a>
+
+  <!-- Header injected by JS -->
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--galerie" aria-label="En-tete de page">
+      <div class="page-hero__background" aria-hidden="true"></div>
+      <div class="page-hero__overlay" aria-hidden="true"></div>
+      <div class="page-hero__content container">
+        <span class="page-hero__category">Galerie</span>
+        <h1 class="page-hero__title">Galerie M&#233;dia</h1>
+        <p class="page-hero__subtitle">Photos et vid&#233;os des JOJ Dakar 2026</p>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="content-section" aria-label="Galerie de photos" data-scroll-animation="fade">
+      <div class="container">
+        <!-- Filter buttons -->
+        <div class="gallery__filters" role="toolbar" aria-label="Filtrer les photos">
+          <button class="gallery__filter-btn gallery__filter-btn--active" data-filter="tous" aria-pressed="true">Tous</button>
+          <button class="gallery__filter-btn" data-filter="sport" aria-pressed="false">Sport</button>
+          <button class="gallery__filter-btn" data-filter="culture" aria-pressed="false">Culture</button>
+          <button class="gallery__filter-btn" data-filter="lieux" aria-pressed="false">Lieux</button>
+          <button class="gallery__filter-btn" data-filter="senegal" aria-pressed="false">S&#233;n&#233;gal</button>
+          <button class="gallery__filter-btn" data-filter="joj" aria-pressed="false">&#201;ditions JOJ</button>
+        </div>
+        <!-- Gallery grid -->
+        <div class="gallery__grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by JS -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS (order matters: data and render scripts first, orchestrator last) -->
+  <script src="../js/data/gallery.js" defer></script>
+  <script src="../js/components/gallery-render.js" defer></script>
+  <script src="../js/components/lightbox.js" defer></script>
+  <script src="../js/components/header.js" defer></script>
+  <script src="../js/components/footer.js" defer></script>
+  <script src="../js/components/mobile-nav.js" defer></script>
+  <script src="../js/components/scroll-animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

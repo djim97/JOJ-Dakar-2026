@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jeux Olympiques de la Jeunesse Dakar 2026 - Site officiel">
+  <title>JOJ Dakar 2026 - Accueil</title>
+
+  <!-- Fonts preload -->
+  <link rel="preload" href="assets/fonts/bebas-neue-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS (order matters: low specificity first) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/pages/home.css">
+
+  <!-- Font Awesome 6 (local for file:// compatibility) -->
+  <link rel="stylesheet" href="assets/vendor/font-awesome/css/all.min.css">
+
+  <link rel="icon" href="assets/images/favicon.ico">
+</head>
+<body data-page="index">
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="sr-only sr-only--focusable">Aller au contenu principal</a>
+
+  <!-- Header injected by JS -->
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+    <!-- Hero section -->
+    <section class="hero hero--home">
+      <div class="hero__background" aria-hidden="true" data-parallax="0.2"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content container">
+        <h1 class="hero__title">JOJ DAKAR 2026</h1>
+        <p class="hero__subtitle">Les Jeux Olympiques de la Jeunesse</p>
+        <p class="hero__description">Rejoignez les jeunes athl&#232;tes du monde entier pour une c&#233;l&#233;bration du sport, de la culture et des valeurs olympiques.</p>
+        <div class="hero__actions">
+          <a href="#highlights" class="btn btn--primary">D&#233;couvrir</a>
+          <a href="pages/presentation.html" class="btn btn--outline">En savoir plus</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown section -->
+    <section class="countdown-section" id="countdown" aria-label="Compte &#224; rebours JOJ 2026" data-scroll-animation="slide-up">
+      <div class="container">
+        <h2 class="countdown__title">Coup d'envoi dans</h2>
+        <div class="countdown__grid" aria-live="polite" aria-atomic="true">
+          <!-- Rendered by countdown.js -->
+        </div>
+        <p class="countdown__date">31 Octobre 2026 &mdash; Dakar, S&#233;n&#233;gal</p>
+      </div>
+    </section>
+
+    <!-- Highlights section -->
+    <section class="highlights-section" id="highlights" aria-label="Explorer les JOJ 2026" data-scroll-animation="fade">
+      <div class="container">
+        <h2 class="highlights__title">Explorer les JOJ 2026</h2>
+        <div class="highlights__grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by JS -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS: Data files first -->
+  <script src="js/data/highlights.js" defer></script>
+  <!-- JS: Components -->
+  <script src="js/components/header.js" defer></script>
+  <script src="js/components/footer.js" defer></script>
+  <script src="js/components/mobile-nav.js" defer></script>
+  <script src="js/components/countdown.js" defer></script>
+  <script src="js/components/highlights-render.js" defer></script>
+  <script src="js/components/scroll-animations.js" defer></script>
+  <!-- JS: Orchestrator last -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

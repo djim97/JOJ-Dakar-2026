@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Decouvrez les sites touristiques incontournables du Senegal">
+  <title>Tourisme au Senegal | JOJ Dakar 2026</title>
+
+  <!-- Fonts preload -->
+  <link rel="preload" href="../assets/fonts/bebas-neue-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- CSS (order matters: low specificity first) -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/pages/content.css">
+
+  <!-- Font Awesome 6 (local for file:// compatibility) -->
+  <link rel="stylesheet" href="../assets/vendor/font-awesome/css/all.min.css">
+
+  <link rel="icon" href="../assets/images/favicon.ico">
+</head>
+<body data-page="tourisme">
+
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="sr-only sr-only--focusable">Aller au contenu principal</a>
+
+  <!-- Header injected by JS -->
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--senegal" aria-label="En-tete de page">
+      <div class="page-hero__background" aria-hidden="true"></div>
+      <div class="page-hero__overlay" aria-hidden="true"></div>
+      <div class="page-hero__content container">
+        <span class="page-hero__category">Senegal</span>
+        <h1 class="page-hero__title">Tourisme</h1>
+        <p class="page-hero__subtitle">Les tresors du Senegal a decouvrir</p>
+      </div>
+    </section>
+
+    <article class="article-content">
+
+      <!-- Introduction -->
+      <section class="content-section" aria-label="Introduction au tourisme senegalais" data-scroll-animation="fade">
+        <div class="container">
+          <h2 class="content-section__title">Decouvrir le Senegal</h2>
+          <div class="content-section__body">
+            <p>
+              A l'occasion des Jeux Olympiques de la Jeunesse 2026, le Senegal ouvre ses portes
+              au monde entier. Au-dela des competitions sportives, les visiteurs auront l'opportunite
+              de decouvrir un pays aux richesses exceptionnelles : des sites classes au patrimoine
+              mondial de l'UNESCO, des paysages naturels a couper le souffle, et un patrimoine
+              historique unique en Afrique de l'Ouest.
+            </p>
+            <p>
+              Du rose envoutant du Lac Retba aux ruelles chargees d'histoire de l'ile de Goree,
+              des plages dorees de la Petite Cote aux etendues sauvages du Parc Niokolo-Koba,
+              le Senegal offre une diversite de destinations qui ravira tous les voyageurs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tourism Cards Grid (populated by JS) -->
+      <section class="content-section content-section--alt" aria-label="Sites touristiques du Senegal" data-scroll-animation="fade">
+        <div class="container">
+          <h2 class="content-section__title">Sites Incontournables</h2>
+          <div class="tourisme__grid grid grid--3"></div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- CTA Section -->
+    <section class="cta-section" aria-label="Decouvrir plus" data-scroll-animation="slide-up">
+      <div class="container">
+        <h2 class="cta-section__title">Explorez davantage le Senegal</h2>
+        <div class="cta-section__buttons">
+          <a href="culture.html" class="btn btn--primary">
+            <i class="fa-solid fa-masks-theater" aria-hidden="true"></i>
+            Culture senegalaise
+          </a>
+          <a href="infrastructures.html" class="btn btn--outline">
+            <i class="fa-solid fa-building" aria-hidden="true"></i>
+            Infrastructures sportives
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by JS -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS (order matters: data first, renderer second, orchestrator last) -->
+  <script src="../js/components/header.js" defer></script>
+  <script src="../js/components/footer.js" defer></script>
+  <script src="../js/components/mobile-nav.js" defer></script>
+  <script src="../js/data/tourisme.js" defer></script>
+  <script src="../js/components/tourisme-render.js" defer></script>
+  <script src="../js/components/scroll-animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

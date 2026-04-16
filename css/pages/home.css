@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Homepage -- Hero, Stats, Highlights Sections
+   BEM naming. All values reference design tokens from variables.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   HERO ENTRANCE ANIMATION
+   Fade-in and slide-up on page load. GPU-accelerated (opacity + transform).
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   HERO SECTION
+   Full-screen responsive layout with background image and overlay.
+   ========================================================================== */
+
+.hero--home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/images/hero/joj-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: var(--z-base);
+}
+
+@media (max-width: 47.999rem) {
+  .hero__background {
+    background-attachment: scroll;
+  }
+}
+
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.6);
+  z-index: calc(var(--z-base) + 1);
+  animation: fadeInUp 1.2s ease-out both;
+}
+
+.hero__content {
+  position: relative;
+  z-index: calc(var(--z-base) + 2);
+  text-align: center;
+  padding-block: var(--space-xl);
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin-bottom: var(--space-md);
+}
+
+.hero__subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-md);
+}
+
+.hero__description {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  color: var(--color-text-secondary);
+  max-width: 40rem;
+  margin-inline: auto;
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   COUNTDOWN SECTION
+   Live countdown timer to JOJ Dakar 2026 opening ceremony.
+   ========================================================================== */
+
+.countdown-section {
+  background-color: var(--color-bg-secondary);
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+
+.countdown__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, var(--font-size-2xl));
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-xl);
+}
+
+.countdown__grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.countdown__number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: var(--color-yellow);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.countdown__label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.countdown__separator {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--color-text-secondary);
+  line-height: 1;
+  padding-bottom: 1.2rem;
+}
+
+.countdown__date {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.countdown__live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--color-green);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HIGHLIGHTS SECTION
+   Card grid for exploring JOJ 2026 content areas.
+   ========================================================================== */
+
+.highlights-section {
+  padding-block: var(--space-xl);
+}
+
+.highlights__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, var(--font-size-2xl));
+  color: var(--color-text-primary);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-xl);
+}
+
+.highlights__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-secondary);
+  border: 2px solid transparent;
+  padding: var(--space-lg);
+  transition: transform var(--transition-base),
+              border-color var(--transition-base),
+              box-shadow var(--transition-base);
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover {
+    border-color: var(--color-yellow);
+    transform: translateY(-8px);
+    animation: pulse-border 1.6s ease-in-out infinite;
+  }
+}
+
+.highlight-card:focus {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 4px;
+}
+
+.highlight-card__icon {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-yellow);
+  margin-bottom: var(--space-md);
+}
+
+.highlight-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.highlight-card__description {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: var(--space-md);
+}
+
+.highlight-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: gap var(--transition-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover .highlight-card__cta {
+    gap: var(--space-md);
+  }
+}
+
+.highlight-card__cta-arrow {
+  transition: transform var(--transition-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover .highlight-card__cta-arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   Mobile-first: base styles above are for mobile (< 768px).
+   ========================================================================== */
+
+/* --- Tablet: 768px+ --- */
+@media (min-width: 48rem) {
+  .hero--home {
+    min-height: 70vh;
+  }
+
+  .countdown__unit {
+    min-width: 100px;
+  }
+
+  .highlights__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Desktop: 1024px+ --- */
+@media (min-width: 64rem) {
+  .hero--home {
+    min-height: 100vh;
+  }
+
+  .highlights__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* === Section Dividers === */
+.countdown-section::after {
+  content: '';
+  display: block;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--color-bg-secondary), var(--color-bg-tertiary));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+  margin-top: var(--space-xl);
+}
+
+.highlights-section::after {
+  content: '';
+  display: block;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-secondary) 25%, var(--color-bg-tertiary) 25%, var(--color-bg-tertiary) 50%, var(--color-bg-secondary) 50%, var(--color-bg-secondary) 75%, var(--color-bg-tertiary) 75%, var(--color-bg-tertiary) 100%);
+  background-size: 40px 40px;
+  margin-top: var(--space-xl);
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: Reduced Motion
+   Disable animations for users who prefer reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--home,
+  .hero__overlay,
+  .hero__content {
+    animation: none;
+  }
+
+  .highlight-card,
+  .highlight-card__cta,
+  .highlight-card__cta-arrow {
+    transition: none;
+  }
+
+  .highlight-card:hover,
+  .highlight-card:hover .highlight-card__cta-arrow {
+    transform: none;
+  }
+}
